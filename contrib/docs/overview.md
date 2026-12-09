@@ -330,7 +330,7 @@ The UI server provides static asset serving for the frontend application:
 - `GET /monitor` - Basic health check endpoint
 - `GET /healthz` - Kubernetes-style health check
 - `GET /version` - Application version and build information
-- `GET /config` - Server configuration details (admin access)
+- `GET /config` - Raw server configuration; unauthenticated in the UI server and must be restricted at the deployment boundary
 
 ## User Interface Components
 
@@ -639,9 +639,8 @@ xconfadminui {
 The UI server exposes health check endpoints for monitoring and alerting:
 
 - **Basic Health Check** (`/monitor`): Simple endpoint for basic availability monitoring
-- **Kubernetes Health Check** (`/healthz`): Kubernetes-compatible liveness and readiness probes  
-- **Detailed Health Check**: Validation including backend connectivity and dependencies
-
+ - **Kubernetes Health Check** (`/healthz`): Returns HTTP 200 without checking backend connectivity; suitable only for process liveness
+ - **Backend Readiness**: Not checked by the UI server; configure a separate backend/dependency probe where needed
 #### Performance Metrics
 - **Response Time Monitoring**: Frontend and backend API response time tracking
 - **User Session Metrics**: Active user sessions, authentication success rates, and session duration
